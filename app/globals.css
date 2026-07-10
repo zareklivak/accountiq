@@ -1,0 +1,193 @@
+/* =========================================================================
+   AccountIQ - Design tokens + CSS primitives
+   Brand palette: teal #097D94, ink-teal #0C2B31, greige #F1F0EB.
+   Two surfaces, one product: Room = "the record" (warm paper), Console = "the
+   exhibit table" (deep ink-teal). Signature motif: the evidentiary exhibit stamp.
+   ========================================================================= */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* ---- Type roles ------------------------------------------------------ */
+  /* --font-display (Spectral), --font-body (Public Sans), --font-mono (IBM
+     Plex Mono) are set on <html> by next/font. Alias the legacy names so any
+     lingering var(--font-geist-*) references resolve to the new faces. */
+  --font-geist-sans: var(--font-body);
+  --font-geist-mono: var(--font-mono);
+
+  /* ---- Brand ------------------------------------------------------------ */
+  --brand:        #097D94;   /* brand teal */
+  --brand-bright: #2AA6BF;   /* brighter teal for accents/text on dark */
+  --brand-hover:  #0A6E83;
+  --brand-press:  #08596B;
+  --brand-tint:   rgba(9, 125, 148, 0.12);
+  --brand-line:   rgba(9, 125, 148, 0.34);
+
+  /* ---- Signal palette (separate from brand) --------------------------- */
+  --sig-green:       #2BA46B;
+  --sig-green-soft:  #46C08A;
+  --sig-amber:       #C68A2E;
+  --sig-amber-soft:  #E0A94A;
+  --sig-slate:       #6B7A7B;
+
+  /* ---- Sales Room - "the record" (warm paper) ------------------------- */
+  --sr-bg:       #E7E4DC;   /* page */
+  --sr-surface:  #FBFAF6;   /* cards - warm near-white */
+  --sr-surface-2:#F1F0EB;   /* greige - secondary surface */
+  --sr-card-dark:#0C2B31;   /* ink-teal - dark CTA cards */
+  --sr-ink:      #0C2B31;   /* ink - primary text */
+  --sr-ink-soft: #445456;   /* secondary - readable */
+  --sr-ink-mute: #6C7B7A;   /* tertiary - raised contrast */
+  --sr-line:     rgba(12, 43, 49, 0.13);
+  --sr-line-soft:rgba(12, 43, 49, 0.07);
+  --sr-dot:      rgba(12, 43, 49, 0.14);
+
+  /* ---- AE Console - "the exhibit table" (deep ink-teal) --------------- */
+  --ae-bg:       #08252B;   /* deep ink-teal - warm, not cold black */
+  --ae-panel:    #0C2E35;
+  --ae-panel-2:  #113940;
+  --ae-panel-3:  #17454C;
+  --ae-ink:      #EAF2F1;   /* warm off-white - high contrast body */
+  --ae-ink-soft: #AEC0BF;   /* secondary - raised for readability */
+  --ae-ink-mute: #7C908E;   /* tertiary - raised (was the unreadable label color) */
+  --ae-line:     rgba(233, 242, 241, 0.10);
+  --ae-line-2:   rgba(233, 242, 241, 0.17);
+  --ae-grid:     rgba(233, 242, 241, 0.045);
+
+  /* ---- Radius ---------------------------------------------------------- */
+  --r-sm: 3px; --r-md: 6px; --r-lg: 10px;
+
+  /* ---- Shadows --------------------------------------------------------- */
+  --shadow-sr: 0 1px 2px rgba(12,43,49,0.05), 0 14px 34px rgba(12,43,49,0.09);
+  --shadow-ae: 0 1px 0 rgba(233,242,241,0.04), 0 20px 46px rgba(0,0,0,0.5);
+}
+
+/* ---- Resets ------------------------------------------------------------- */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font-body), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button { cursor: pointer; font-family: inherit; }
+a { color: inherit; text-decoration: none; }
+
+/* ---- Type helpers ------------------------------------------------------- */
+/* Display = Spectral: the gravitas of the legal record. Used with restraint. */
+.display {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.mono { font-family: var(--font-mono), "SFMono-Regular", Consolas, monospace; font-feature-settings: "tnum" 1; }
+.eyebrow {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* ---- Signature: the exhibit stamp -------------------------------------- */
+/* Evidentiary Bates/exhibit treatment for the highest-signal record markers. */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono), monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 4px 9px;
+  border: 1px solid var(--brand-line);
+  border-radius: 2px;
+  color: var(--brand-bright);
+  background: var(--brand-tint);
+  white-space: nowrap;
+}
+/* Exhibit block: a stamped ruling with corner registration ticks. */
+.exhibit {
+  position: relative;
+  border: 1px solid var(--brand-line);
+  border-radius: var(--r-md);
+  background: var(--brand-tint);
+}
+.exhibit::before,
+.exhibit::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-color: var(--brand-bright);
+  border-style: solid;
+  opacity: 0.7;
+}
+.exhibit::before { top: 7px; left: 7px; border-width: 1px 0 0 1px; }
+.exhibit::after  { bottom: 7px; right: 7px; border-width: 0 1px 1px 0; }
+
+/* ---- Texture backgrounds ------------------------------------------------ */
+.dotgrid {
+  background-image: radial-gradient(var(--sr-dot) 1px, transparent 1.4px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+}
+.linegrid {
+  background-image:
+    linear-gradient(var(--ae-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ae-grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.hazard {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--brand) 0, var(--brand) 6px,
+    transparent 6px, transparent 12px
+  );
+}
+
+/* ---- Scrollbar (console) ------------------------------------------------ */
+.thin-scroll::-webkit-scrollbar { width: 10px; height: 10px; }
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(233,242,241,0.14); border-radius: 99px;
+  border: 3px solid transparent; background-clip: padding-box;
+}
+.thin-scroll::-webkit-scrollbar-track { background: transparent; }
+
+/* ---- Focus ring --------------------------------------------------------- */
+.focusable:focus-visible { outline: 2px solid var(--brand-bright); outline-offset: 2px; }
+
+/* ---- Animations --------------------------------------------------------- */
+@keyframes flashIn {
+  0%   { background-color: var(--brand-tint); }
+  100% { background-color: transparent; }
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.35; }
+}
+
+.animate-fresh {
+  animation: slideDown 0.35s ease, flashIn 1.6s ease 0.2s;
+}
+.animate-pulse-dot {
+  animation: pulseDot 2.4s ease-in-out infinite;
+}
+
+/* ---- Reduced motion ----------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
