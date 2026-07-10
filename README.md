@@ -6,6 +6,25 @@ An instant, trustworthy account picture and recommended next step for sellers - 
 
 ---
 
+## Screenshots
+
+**AE Intelligence Console** (`/console`) - the seller's side: pipeline, action items, live signal, and the AI meeting-prep brief with grounded Q&A.
+
+![AE Intelligence Console](docs/console.png)
+
+**Prospect Sales Room** (`/room`) - the customer's side: the microsite a champion forwards internally. Clicking a resource here writes an engagement event that the console picks up live.
+
+![Prospect Sales Room](docs/sales-room.png)
+
+<details>
+<summary><strong>Login</strong> - two demo accounts, one per surface</summary>
+
+![Login](docs/login.png)
+
+</details>
+
+---
+
 ## Quick start
 
 ```bash
