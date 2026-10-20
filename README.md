@@ -80,6 +80,21 @@ DerivedSignal   { accountId, momentum, healthScore, stakeholderCount, recommende
 
 **Where the LLM sits:** `lib/account-context.ts` builds a grounded snapshot from seed data + events. `lib/anthropic.ts` feeds that (and only that) to Claude to produce the meeting-prep brief and grounded Q&A, with `buildFallbackBrief` as the no-network fallback. The LLM never invents names, numbers, or facts outside the context.
 
+**Production design (not built here):** the seed data stands in for a live pipeline. Every recorded call refreshes the account automatically:
+
+```
+Call recorder (e.g. Grain) -> recording_added webhook -> backend
+   pull recording: AI summary, action items, participants + CRM ids, transcript
+   -> map call to account via the CRM company id (no custom entity resolution)
+   -> LLM extracts verbatim pain phrases, use case, objections
+   -> match against a tagged content library -> regenerate the Sales Room
+   -> Sales Room emits engagement -> AE Console + Slack alert
+```
+
+The hard dependency is a tagged content library, not the call recorder - any recorder that exposes transcripts, participants, and a CRM link works.
+
+**Industry-agnostic by design:** the engine knows nothing about legal. The same app was first built over a defense / aerospace deal (an observability vendor selling to an autonomous-UAS startup, with a flight-test lead as the skeptic and a security lead as the late-arriving stakeholder). Swapping the vertical is a change to `lib/seed-data.ts` only - the signal rules, the wall between surfaces, and the brief are untouched.
+
 ---
 
 ## Run it locally
