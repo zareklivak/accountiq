@@ -4,6 +4,8 @@ An instant, trustworthy account picture and recommended next step for sellers - 
 
 > **Self-directed full-stack project.** All data is fictional (see [Assumptions & Data](#assumptions--data)). It runs locally with zero external services and is Vercel-ready (set the Upstash Redis and Anthropic env vars to deploy).
 
+> **Why the commit history is short:** this was developed in a private repo and published here as a clean snapshot, with company names and data replaced by fictional stand-ins. The working history stayed private.
+
 ---
 
 ## Screenshots
